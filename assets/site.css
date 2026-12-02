@@ -559,18 +559,18 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
   --sc-ink: #c7d5e0; --sc-dim: #8f98a0; --sc-blue: #66c0f4;
   display: block; max-width: 680px; margin: 36px auto 0; padding: 14px 16px 16px; text-align: left; color: var(--sc-ink);
   background: linear-gradient(135deg, #1e3247 0%, #1b2838 55%, #16202d 100%);
-  border: 1.8px solid #0e1620; border-radius: 16px 220px 14px 200px / 200px 16px 220px 14px;
+  border: 1.8px solid #0e1620; border-radius: 14px;
   box-shadow: 4px 6px 0 -1px rgba(38, 53, 77, .28);
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.steam-card:hover { transform: rotate(-.6deg) translateY(-2px); box-shadow: 6px 9px 0 -1px rgba(38, 53, 77, .3); }
+.steam-card:hover { transform: translateY(-2px); box-shadow: 6px 9px 0 -1px rgba(38, 53, 77, .3); }
 .sc-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 0 4px 10px; }
 .sc-name { font-size: 22px; color: #fff; letter-spacing: .02em; }
 .sc-on { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--sc-dim); }
 .sc-logo { width: 20px; height: 20px; fill: none; stroke: var(--sc-ink); stroke-width: 1.4; }
 .sc-logo .o { fill: none; } .sc-logo .i { fill: var(--sc-ink); stroke: none; }
 .sc-body { display: grid; grid-template-columns: 46% 1fr; gap: 14px; align-items: start; }
-.sc-cap { display: none; width: 100%; height: auto; border-radius: 6px 40px 6px 36px / 36px 6px 40px 6px; }
+.sc-cap { display: none; width: 100%; height: auto; border-radius: 8px; }
 html[data-lang="zh"] .sc-cap.t-zh, html:not([data-lang="zh"]) .sc-cap.t-en { display: block; }
 .sc-text { display: flex; flex-direction: column; gap: 10px; }
 .sc-desc { font-size: 15px; line-height: 1.65; color: var(--sc-ink); }
@@ -587,5 +587,4 @@ html[data-lang="zh"] .sc-cap.t-zh, html:not([data-lang="zh"]) .sc-cap.t-en { dis
 .steam-card:hover .sc-btn { color: #fff; background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%); }
 @media (max-width: 680px) {
   .sc-body { grid-template-columns: 1fr; }
-  .steam-card { border-radius: 14px 120px 12px 110px / 60px 14px 70px 12px; }
 }
