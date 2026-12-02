@@ -1,7 +1,7 @@
 /* Xiaolai (小赖字体) by LXGW, SIL OFL 1.1 — subset to the glyphs this site uses. */
 @font-face {
   font-family: "Xiaolai";
-  src: url(fonts/xiaolai-subset.woff2?v=9) format("woff2");
+  src: url(fonts/xiaolai-subset.woff2?v=10) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -550,3 +550,16 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 .mirror-btn:hover { color: var(--ink); border-color: var(--ink); transform: rotate(-1deg); }
 .dl-alt a { color: #2b7a85; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
+
+/* ---- Steam: wishlist button beside itch.io, and the store widget in the download section ---- */
+.steam-btn { background: rgba(27, 40, 56, .07); }
+.steam-btn:hover { background: rgba(27, 40, 56, .13); }
+.steam-box { margin: 34px auto 0; max-width: 646px; }
+.steam-note { margin: 0 0 12px; color: var(--ink-soft); }
+.steam-widget { display: block; width: 100%; max-width: 646px; height: 190px; margin: 0 auto; border: 0; border-radius: 6px; }
+.steam-link { display: none; }
+/* the widget is a fixed 646 px card; on narrow screens a plain link instead */
+@media (max-width: 680px) {
+  .steam-widget { display: none; }
+  .steam-link { display: inline-block; font-size: 18px; border-bottom: 1.5px dashed currentColor; padding-bottom: 2px; color: #2b7a85; }
+}
