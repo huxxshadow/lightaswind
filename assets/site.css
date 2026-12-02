@@ -105,6 +105,8 @@ button { font: inherit; color: inherit; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* Four links now: between phone and desktop widths the name gives way to them (the icon stays). */
+@media (max-width: 900px) { .brand-name { display: none; } }
 /* Phones: icon + languages on the first row, community links on the second. */
 @media (max-width: 720px) {
   .site-head { flex-wrap: wrap; padding-bottom: 8px; }
