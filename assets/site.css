@@ -1,7 +1,7 @@
 /* Xiaolai (小赖字体) by LXGW, SIL OFL 1.1 — subset to the glyphs this site uses. */
 @font-face {
   font-family: "Xiaolai";
-  src: url(fonts/xiaolai-subset.woff2?v=11) format("woff2");
+  src: url(fonts/xiaolai-subset.woff2?v=14) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -112,6 +112,7 @@ button { font: inherit; color: inherit; }
   .brand img { width: 34px; height: 34px; border-radius: 9px; }
   .head-links { order: 3; width: 100%; justify-content: center; gap: 8px; }
   .hbtn { height: 32px; font-size: 14px; padding: 0 10px 2px 8px; }
+  @media (max-width: 420px) { .head-links { gap: 5px; } .hbtn { font-size: 13px; padding: 0 7px 2px 6px; gap: 4px; } .hbtn .ic { width: 16px; height: 16px; } }
   .ic { width: 18px; height: 18px; }
 }
 
@@ -552,18 +553,18 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
 
 /* ---- The two stores as small cards, laid out like their own embed widgets: cover, where, a line, a button ---- */
-.cta-row.cards { flex-direction: column; align-items: stretch; width: min(100%, 440px); }
+.cta-row.cards { flex-direction: column; align-items: stretch; width: min(100%, 500px); }
 .store-card {
-  display: grid; grid-template-columns: 44% 1fr; gap: 14px; align-items: center; padding: 10px; text-align: left;
+  display: grid; grid-template-columns: 54% 1fr; gap: 16px; align-items: center; padding: 12px 18px 12px 12px; text-align: left;
   border-radius: 16px 220px 14px 200px / 200px 16px 220px 14px;   /* the same hand-drawn corners as the site's buttons */
   box-shadow: 3px 4px 0 -1px rgba(38, 53, 77, .22); transition: transform .2s ease, box-shadow .2s ease;
 }
 .store-card:hover { transform: rotate(-1deg) translateY(-1px); box-shadow: 5px 7px 0 -1px rgba(38, 53, 77, .25); }
-.sc-cover { width: 100%; height: auto; border-radius: 10px 70px 9px 64px / 64px 10px 70px 9px; display: block; }
-.sc-info { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.sc-cover { width: 100%; height: auto; border-radius: 6px; display: block; }   /* the picture stays square-cornered; only the card is hand-drawn */
+.sc-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .sc-where { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; letter-spacing: .02em; }
 .sc-logo { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.sc-meta { font-size: 13px; line-height: 1.4; }
+.sc-meta { font-size: 14px; line-height: 1.3; white-space: nowrap; }
 .sc-btn { margin-top: 2px; font-size: 15px; padding: 6px 14px 8px; border-radius: 12px 120px 10px 110px / 110px 12px 120px 10px; }
 /* Steam: its navy, light-blue text, green button */
 .sc-steam { color: #c7d5e0; background: linear-gradient(135deg, #1e3247, #1b2838 60%, #16202d); border: 1.6px solid #0e1620; }
@@ -578,4 +579,10 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 .sc-itch:hover .sc-btn { background: #ff7676; }
 html[data-lang="zh"] .sc-steam .sc-cover.t-en, html:not([data-lang="zh"]) .sc-steam .sc-cover.t-zh { display: none; }
 .alt-links { display: flex; flex-wrap: wrap; gap: 10px; align-self: flex-start; }
+@media (max-width: 520px) {
+  .store-card { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+  .sc-info { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+  .sc-info .sc-where { flex-basis: 100%; }
+  .sc-btn { margin-top: 0; }
+}
 @media (max-width: 899px) { .cta-row.cards { margin-left: auto; margin-right: auto; } .alt-links { align-self: center; justify-content: center; } }
