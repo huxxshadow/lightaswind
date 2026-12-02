@@ -548,59 +548,42 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
               border: 1.5px dashed var(--line); border-radius: 14px 160px 12px 150px / 150px 14px 160px 12px;
               transition: color .2s ease, border-color .2s ease, transform .2s ease; }
 .mirror-btn .ic { width: 18px; height: 18px; filter: none; }
+.mirror-btn .ic.logo { width: 17px; height: 17px; padding: 0; margin-right: 1px; }
 .mirror-btn:hover { color: var(--ink); border-color: var(--ink); transform: rotate(-1deg); }
 .dl-alt a { color: #2b7a85; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
 
-/* ---- Where to get the game: three separate pieces on one grid - the Steam card, then itch.io and the direct
-   download as two equal buttons under it. The block's spacing is its own (8 / 12 / 16). ---- */
+/* ---- Where to get the game: the Steam card in the page's own paper, ink and sky blue (Steam's layout, not its
+   colours), then itch.io and the backup download as the two small dashed buttons. Its spacing is its own. ---- */
 .get { width: min(100%, 480px); margin: 28px 0 0; display: grid; gap: 14px; text-align: left; }
 .get-card {
-  display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 16px 20px 16px 16px;
-  color: #c7d5e0; background: #1b2838; border: 1.8px solid var(--ink);
-  border-radius: 18px 150px 16px 140px / 140px 16px 150px 18px;
-  box-shadow: 4px 5px 0 -1px rgba(38, 53, 77, .22);   /* a pencil shadow, offset like a second stroke */
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.get-card:hover { transform: rotate(-1deg) translateY(-1px); box-shadow: 5px 7px 0 -1px rgba(38, 53, 77, .24); }
-.get-cover { display: block; width: 100%; height: auto; border-radius: 4px; }
-html[data-lang="zh"] .get-cover.t-en, html:not([data-lang="zh"]) .get-cover.t-zh { display: none; }
-.get-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.get-store { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; line-height: 1.2; color: #fff; }
-.get-store svg { width: 20px; height: 20px; fill: currentColor; }
-.get-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: #8f98a0; white-space: nowrap; }
-.get-meta i { font-style: normal; margin: 0 6px; opacity: .6; }
-.get-free { color: #a4d007; }
-.get-btn { margin-top: 16px; padding: 7px 18px 9px; font-size: 15px; line-height: 1.2; color: #d2efa9;
-           border-radius: 12px 90px 10px 80px / 80px 10px 90px 12px; box-shadow: 2px 3px 0 -1px rgba(0, 0, 0, .35);
-           background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); transition: color .15s ease, filter .15s ease; }
-.get-card:hover .get-btn { color: #fff; filter: brightness(1.15); }
-/* the two other ways: the same height, radius and inner spacing as each other, on the page's own paper and ink */
-.get-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.get-link {
-  display: flex; align-items: center; gap: 12px; padding: 10px 18px 12px 16px; min-width: 0;
+  display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 14px 20px 14px 14px;
   color: var(--ink); background: rgba(67, 129, 239, .07); border: 1.8px solid var(--ink);
-  border-radius: 16px 190px 14px 170px / 170px 16px 190px 14px;
-  box-shadow: 3px 4px 0 -1px rgba(38, 53, 77, .18);
+  border-radius: 18px 150px 16px 140px / 140px 16px 150px 18px;
+  box-shadow: 4px 5px 0 -1px rgba(38, 53, 77, .18);   /* a pencil shadow, offset like a second stroke */
   transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
-.get-link + .get-link { border-radius: 170px 14px 190px 16px / 14px 180px 16px 160px; }   /* each one drawn a little differently */
-.get-link:hover { transform: rotate(-1.5deg) translateY(-1px); background: rgba(67, 129, 239, .13); box-shadow: 4px 6px 0 -1px rgba(38, 53, 77, .2); }
-.get-link + .get-link:hover { transform: rotate(1.2deg) translateY(-1px); }
-.get-link svg { flex: none; width: 22px; height: 22px; }
-.get-link svg.logo { fill: currentColor; }
-.get-link svg.line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.get-link span { display: flex; flex-direction: column; min-width: 0; }
-.get-link b { font-weight: 400; font-size: 16px; line-height: 1.25; }
-.get-link small { font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.get-card:hover { transform: rotate(-1deg) translateY(-1px); background: rgba(67, 129, 239, .12); box-shadow: 5px 7px 0 -1px rgba(38, 53, 77, .2); }
+.get-cover { display: block; width: 100%; height: auto; border-radius: 6px; border: 1.4px solid var(--ink); }
+html[data-lang="zh"] .get-cover.t-en, html:not([data-lang="zh"]) .get-cover.t-zh { display: none; }
+.get-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.get-store { display: inline-flex; align-items: center; gap: 8px; font-size: 21px; line-height: 1.2; letter-spacing: .03em; }
+.get-store svg { width: 21px; height: 21px; fill: currentColor; }
+.get-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); white-space: nowrap; }
+.get-meta i { font-style: normal; margin: 0 6px; opacity: .6; }
+.get-free { color: #2b7a85; }
+.get-btn { margin-top: 14px; padding: 6px 16px 8px; font-size: 16px; line-height: 1.2; letter-spacing: .03em; color: #fff; background: var(--sky);
+           border: 1.6px solid var(--ink); border-radius: 12px 90px 10px 80px / 80px 10px 90px 12px;
+           box-shadow: 2px 3px 0 -1px rgba(38, 53, 77, .3); transition: background-color .15s ease; }
+.get-card:hover .get-btn { background: #3470dd; }
+.get-alt { display: flex; flex-wrap: wrap; gap: 10px; }
 .get + .wave { margin-top: 32px; }
-@media (max-width: 899px) { .get { margin-left: auto; margin-right: auto; } }
+@media (max-width: 899px) { .get { margin-left: auto; margin-right: auto; } .get-alt { justify-content: center; } }
 @media (max-width: 460px) {
-  .get-card { grid-template-columns: 1fr; gap: 12px; }
-  .get-info { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; row-gap: 2px; }
+  .get-card { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+  .get-info { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .get-btn { font-size: 15px; padding: 6px 13px 8px; }
   .get-store { flex-basis: 100%; }
   .get-meta { margin-top: 0; } .get-btn { margin-top: 0; }
-  .get-alt { grid-template-columns: 1fr; gap: 8px; }
-  .get-link span { flex-direction: row; align-items: baseline; justify-content: space-between; flex: 1; gap: 10px; }
 }
 .ic.logo { fill: currentColor; stroke: none; padding: 1px; }   /* an official brand mark, filled, not one of the hand-drawn line icons */
