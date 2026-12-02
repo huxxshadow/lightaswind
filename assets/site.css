@@ -1,7 +1,7 @@
 /* Xiaolai (小赖字体) by LXGW, SIL OFL 1.1 — subset to the glyphs this site uses. */
 @font-face {
   font-family: "Xiaolai";
-  src: url(fonts/xiaolai-subset.woff2?v=10) format("woff2");
+  src: url(fonts/xiaolai-subset.woff2?v=11) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -551,15 +551,41 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 .dl-alt a { color: #2b7a85; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
 
-/* ---- Steam: wishlist button beside itch.io, and the store widget in the download section ---- */
+/* ---- Steam: wishlist button beside itch.io, and a card laid out like Steam's store widget ---- */
 .steam-btn { background: rgba(27, 40, 56, .07); }
 .steam-btn:hover { background: rgba(27, 40, 56, .13); }
-.steam-box { margin: 34px auto 0; max-width: 646px; }
-.steam-note { margin: 0 0 12px; color: var(--ink-soft); }
-.steam-widget { display: block; width: 100%; max-width: 646px; height: 190px; margin: 0 auto; border: 0; border-radius: 6px; }
-.steam-link { display: none; }
-/* the widget is a fixed 646 px card; on narrow screens a plain link instead */
+/* the card: Steam's navy and its widget's layout, with this site's hand-drawn corners, pencil shadow and font */
+.steam-card {
+  --sc-ink: #c7d5e0; --sc-dim: #8f98a0; --sc-blue: #66c0f4;
+  display: block; max-width: 680px; margin: 36px auto 0; padding: 14px 16px 16px; text-align: left; color: var(--sc-ink);
+  background: linear-gradient(135deg, #1e3247 0%, #1b2838 55%, #16202d 100%);
+  border: 1.8px solid #0e1620; border-radius: 16px 220px 14px 200px / 200px 16px 220px 14px;
+  box-shadow: 4px 6px 0 -1px rgba(38, 53, 77, .28);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.steam-card:hover { transform: rotate(-.6deg) translateY(-2px); box-shadow: 6px 9px 0 -1px rgba(38, 53, 77, .3); }
+.sc-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 0 4px 10px; }
+.sc-name { font-size: 22px; color: #fff; letter-spacing: .02em; }
+.sc-on { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--sc-dim); }
+.sc-logo { width: 20px; height: 20px; fill: none; stroke: var(--sc-ink); stroke-width: 1.4; }
+.sc-logo .o { fill: none; } .sc-logo .i { fill: var(--sc-ink); stroke: none; }
+.sc-body { display: grid; grid-template-columns: 46% 1fr; gap: 14px; align-items: start; }
+.sc-cap { display: none; width: 100%; height: auto; border-radius: 6px 40px 6px 36px / 36px 6px 40px 6px; }
+html[data-lang="zh"] .sc-cap.t-zh, html:not([data-lang="zh"]) .sc-cap.t-en { display: block; }
+.sc-text { display: flex; flex-direction: column; gap: 10px; }
+.sc-desc { font-size: 15px; line-height: 1.65; color: var(--sc-ink); }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-tags span { font-size: 13px; line-height: 1; padding: 5px 9px 6px; color: var(--sc-blue); background: rgba(103, 193, 245, .12);
+                border-radius: 10px 60px 9px 55px / 55px 10px 60px 9px; }
+.sc-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding: 10px 6px 0;
+           border-top: 1.4px dashed rgba(199, 213, 224, .22); }
+.sc-meta { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--sc-dim); }
+.sc-win { width: 15px; height: 15px; fill: var(--sc-dim); }
+.sc-free { color: #beee11; }
+.sc-btn { font-size: 16px; color: #d2efa9; padding: 8px 18px 10px; background: linear-gradient(90deg, #75b022 5%, #588a1b 95%);
+          border-radius: 12px 120px 10px 110px / 110px 12px 120px 10px; box-shadow: 2px 3px 0 -1px rgba(0, 0, 0, .35); }
+.steam-card:hover .sc-btn { color: #fff; background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%); }
 @media (max-width: 680px) {
-  .steam-widget { display: none; }
-  .steam-link { display: inline-block; font-size: 18px; border-bottom: 1.5px dashed currentColor; padding-bottom: 2px; color: #2b7a85; }
+  .sc-body { grid-template-columns: 1fr; }
+  .steam-card { border-radius: 14px 120px 12px 110px / 60px 14px 70px 12px; }
 }
