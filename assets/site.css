@@ -1,7 +1,7 @@
 /* Xiaolai (小赖字体) by LXGW, SIL OFL 1.1 — subset to the glyphs this site uses. */
 @font-face {
   font-family: "Xiaolai";
-  src: url(fonts/xiaolai-subset.woff2?v=15) format("woff2");
+  src: url(fonts/xiaolai-subset.woff2?v=16) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -552,37 +552,49 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 .dl-alt a { color: #2b7a85; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
 
-/* ---- Where to get the game: one block, laid out like Steam's embed widget ----
-   All of its spacing is its own (an 8 px rhythm: 8 / 16 / 24), not the page's. */
-.get {
-  width: min(100%, 480px); margin: 28px 0 0; overflow: hidden; text-align: left;
+/* ---- Where to get the game: three separate pieces on one grid - the Steam card, then itch.io and the direct
+   download as two equal buttons under it. The block's spacing is its own (8 / 12 / 16). ---- */
+.get { width: min(100%, 480px); margin: 28px 0 0; display: grid; gap: 12px; text-align: left; }
+.get-card {
+  display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 16px;
   color: #c7d5e0; background: #1b2838; border-radius: 12px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 14px 30px -18px rgba(22, 32, 45, .75);
+  transition: transform .2s ease;
 }
-.get-main { display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 16px; }
+.get-card:hover { transform: translateY(-2px); }
 .get-cover { display: block; width: 100%; height: auto; border-radius: 4px; }
 html[data-lang="zh"] .get-cover.t-en, html:not([data-lang="zh"]) .get-cover.t-zh { display: none; }
 .get-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .get-store { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; line-height: 1.2; color: #fff; }
 .get-store svg { width: 20px; height: 20px; fill: currentColor; }
 .get-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: #8f98a0; white-space: nowrap; }
-.get-meta i, .get-now i { font-style: normal; margin: 0 6px; opacity: .6; }
+.get-meta i { font-style: normal; margin: 0 6px; opacity: .6; }
 .get-free { color: #a4d007; }
 .get-btn { margin-top: 16px; padding: 7px 16px 9px; font-size: 15px; line-height: 1.2; color: #d2efa9; border-radius: 4px;
            background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); transition: color .15s ease, filter .15s ease; }
-.get-main:hover .get-btn { color: #fff; filter: brightness(1.15); }
-.get-main:hover .get-cover { filter: brightness(1.06); }
-.get-now { margin: 0; padding: 8px 16px 10px; font-size: 14px; line-height: 1.4; color: #8f98a0; background: rgba(0, 0, 0, .22); }
-.get-now > span { margin-right: 10px; }
-.get-now a { color: #66c0f4; }
-.get-now a:hover { color: #fff; }
+.get-card:hover .get-btn { color: #fff; filter: brightness(1.15); }
+/* the two other ways: the same height, radius and inner spacing as each other, on the page's own paper and ink */
+.get-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.get-link {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px 11px; min-width: 0;
+  color: var(--ink); background: rgba(255, 255, 255, .7); border: 1.4px solid var(--line); border-radius: 12px;
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.get-link:hover { transform: translateY(-2px); border-color: var(--ink); background: #fff; }
+.get-link svg { flex: none; width: 22px; height: 22px; }
+.get-link svg.logo { fill: currentColor; }
+.get-link svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.get-link span { display: flex; flex-direction: column; min-width: 0; }
+.get-link b { font-weight: 400; font-size: 16px; line-height: 1.25; }
+.get-link small { font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .get + .wave { margin-top: 32px; }
 @media (max-width: 899px) { .get { margin-left: auto; margin-right: auto; } }
 @media (max-width: 460px) {
-  .get-main { grid-template-columns: 1fr; gap: 12px; }
+  .get-card { grid-template-columns: 1fr; gap: 12px; }
   .get-info { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; row-gap: 2px; }
   .get-store { flex-basis: 100%; }
   .get-meta { margin-top: 0; } .get-btn { margin-top: 0; }
-  .get-now { text-align: center; }
+  .get-alt { grid-template-columns: 1fr; gap: 8px; }
+  .get-link span { flex-direction: row; align-items: baseline; justify-content: space-between; flex: 1; gap: 10px; }
 }
 .ic.logo { fill: currentColor; stroke: none; padding: 1px; }   /* an official brand mark, filled, not one of the hand-drawn line icons */
