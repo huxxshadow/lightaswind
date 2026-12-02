@@ -51,7 +51,7 @@
   })();
 </script>
 <link rel="preload" href="/assets/fonts/xiaolai-subset.woff2?v=11" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=18">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 </head>
 <body>
 <a class="skip" href="#play" data-i18n="skip">跳到正文</a>
@@ -63,6 +63,10 @@
   </a>
   <!-- hand-drawn line icons (own drawings, stroke = currentColor) -->
   <nav class="head-links" aria-label="Community">
+    <a class="hbtn" href="https://store.steampowered.com/app/5593110/" rel="noopener" target="_blank">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c4.7-.1 8.5 3.7 8.4 8.4.1 4.7-3.7 8.5-8.4 8.4-4.7.1-8.5-3.7-8.4-8.4-.1-4.7 3.7-8.5 8.4-8.4zM9.2 14.6l4.6-3.4"/><circle cx="15.4" cy="9.6" r="2.6"/><circle cx="8.6" cy="15.4" r="1.9"/><circle class="dot" cx="15.4" cy="9.6" r="1"/></svg>
+      <span>Steam</span>
+    </a>
     <a class="hbtn" href="https://discord.gg/yjuP5sJC9v" rel="noopener" target="_blank">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 7.3c3.5-1.7 7.3-1.7 10.9-.1 1.6 2.5 2.4 5.3 2.5 8.7-1.5 1.3-3.2 2.1-5 2.6l-1-1.7M9.4 16.8l-1 1.8c-1.8-.5-3.5-1.3-5-2.7.1-3.3 1-6.2 2.6-8.6M8 16c2.7 1 5.4 1 8.1-.1"/><circle class="dot" cx="9.4" cy="12.6" r="1.25"/><circle class="dot" cx="14.7" cy="12.6" r="1.25"/></svg>
       <span>Discord</span>
@@ -153,16 +157,24 @@
         <div class="story-text">
           <h2 id="play-h" class="sr" data-i18n="aboutH">游戏简介</h2>
           <p class="motto" data-i18n="motto">愿此身如风，去往天空深蓝的彼方。</p>
-          <div class="cta-row">
-            <a class="itch-btn steam-btn" href="https://store.steampowered.com/app/5593110/" target="_blank" rel="noopener">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.4c-2.8-2-5.6-4.2-7.1-6.9-1.4-2.6-.4-6 2.6-6.6 1.9-.4 3.5.6 4.5 2.3 1-1.7 2.6-2.7 4.5-2.3 3 .6 4 4 2.6 6.6-1.5 2.7-4.3 4.9-7.1 6.9z"/></svg>
-              <span data-i18n="steamGo">在 Steam 上加入愿望单</span>
-              <svg class="arrow" viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7.6c6.6-.6 13.2-.7 20-.3M17.4 2.6c1.8 1.6 3.5 3.1 5.4 4.6-1.9 1.4-3.7 3-5.5 4.6"/></svg>
+          <div class="cta-row cards">
+            <!-- the two stores, as small cards laid out like their own embed widgets (cover, name, where, button) -->
+            <a class="store-card sc-steam" href="https://store.steampowered.com/app/5593110/" target="_blank" rel="noopener">
+              <img class="sc-cover t-zh" src="/assets/img/steam-capsule-zh.webp" width="920" height="430" alt="" loading="lazy">
+              <img class="sc-cover t-en" src="/assets/img/steam-capsule-en.webp" width="920" height="430" alt="" loading="lazy">
+              <span class="sc-info">
+                <span class="sc-where"><svg class="sc-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><circle cx="15.6" cy="9.4" r="3.1"/><circle class="i" cx="15.6" cy="9.4" r="1.4"/><circle cx="8.6" cy="15.6" r="2.3"/><path d="M9.4 14.4l4.2-3.3"/></svg>Steam</span>
+                <span class="sc-meta"><span data-i18n="steamRelease">发行日期：即将宣布</span> · <span class="sc-free" data-i18n="steamFree">免费</span></span>
+                <span class="sc-btn" data-i18n="steamWish">加入愿望单</span>
+              </span>
             </a>
-            <a class="itch-btn" href="https://huxxshadow.itch.io/light-as-wind" target="_blank" rel="noopener">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6c.2-1.7.8-3.1 1.7-4.4 4.2-.5 8.4-.5 12.6 0 .9 1.3 1.5 2.7 1.7 4.4M4 9.6c.5 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0M5.3 11c-.2 2.6-.1 5.2.3 7.8 4.3.5 8.6.5 12.9 0 .4-2.6.5-5.2.3-7.8M9.4 17.2c1.7.7 3.5.7 5.2 0"/><circle class="dot" cx="9.6" cy="14.2" r="1.1"/><circle class="dot" cx="14.4" cy="14.2" r="1.1"/></svg>
-              <span data-i18n="itchGo">前往 itch.io</span>
-              <svg class="arrow" viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7.6c6.6-.6 13.2-.7 20-.3M17.4 2.6c1.8 1.6 3.5 3.1 5.4 4.6-1.9 1.4-3.7 3-5.5 4.6"/></svg>
+            <a class="store-card sc-itch" href="https://huxxshadow.itch.io/light-as-wind" target="_blank" rel="noopener">
+              <img class="sc-cover" src="/assets/img/itch-cover.webp" width="630" height="500" alt="" loading="lazy">
+              <span class="sc-info">
+                <span class="sc-where"><svg class="sc-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.6c.2-1.7.8-3.1 1.7-4.4 4.2-.5 8.4-.5 12.6 0 .9 1.3 1.5 2.7 1.7 4.4M4 9.6c.5 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0 .6 1.4 2.6 1.4 3.2 0M5.3 11c-.2 2.6-.1 5.2.3 7.8 4.3.5 8.6.5 12.9 0 .4-2.6.5-5.2.3-7.8M9.4 17.2c1.7.7 3.5.7 5.2 0"/></svg>itch.io</span>
+                <span class="sc-meta">Windows · Part I · <span data-i18n="steamFree">免费</span></span>
+                <span class="sc-btn" data-i18n="itchPlay">免费下载</span>
+              </span>
             </a>
             <a class="mirror-btn" href="https://dl.lightaswind.com/LightAsWind-Part1-v1.0-Windows.zip" download>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c-.1 4.6 0 8.9.1 12.6M7.4 12.6c1.6 1.5 3.1 2.9 4.7 4.3 1.5-1.5 3-2.9 4.5-4.4M5 19.6c4.6.3 9.3.3 14 0"/></svg>
@@ -227,26 +239,6 @@
     <h2 id="dl-h" class="sec-h star-h" data-i18n="dlH">下载与安装</h2>
     <a class="dl-btn" href="https://huxxshadow.itch.io/light-as-wind" target="_blank" rel="noopener"><span data-i18n="dlBtn">在 itch.io 下载</span> <small>Windows · Part I · 129 MB</small></a>
     <p class="dl-alt"><span data-i18n="dlAltLead">itch.io 打不开或下载失败？</span> <a href="https://dl.lightaswind.com/LightAsWind-Part1-v1.0-Windows.zip" download data-i18n="dlDirect">直接下载（备用）</a></p>
-    <!-- Steam: a card laid out like Steam's store widget (capsule, name, blurb, tags, release, wishlist button),
-         drawn in this site's hand-made style. The whole card links to the store page. -->
-    <a class="steam-card" href="https://store.steampowered.com/app/5593110/" target="_blank" rel="noopener">
-      <span class="sc-head">
-        <span class="sc-name" data-i18n="title">愿此身如风</span>
-        <span class="sc-on"><svg class="sc-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><circle class="o" cx="15.6" cy="9.4" r="3.1"/><circle class="i" cx="15.6" cy="9.4" r="1.4"/><circle class="o" cx="8.6" cy="15.6" r="2.3"/><path d="M9.4 14.4l4.2-3.3"/></svg><span data-i18n="steamOn">在 Steam 上</span></span>
-      </span>
-      <span class="sc-body">
-        <img class="sc-cap t-zh" src="/assets/img/steam-capsule-zh.webp" width="920" height="430" alt="" loading="lazy">
-        <img class="sc-cap t-en" src="/assets/img/steam-capsule-en.webp" width="920" height="430" alt="" loading="lazy">
-        <span class="sc-text">
-          <span class="sc-desc" data-i18n="steamDesc"></span>
-          <span class="sc-tags"><span data-i18n="tag1">冒险</span><span data-i18n="tag2">探索</span><span data-i18n="tag3">可爱</span><span data-i18n="tag4">像素</span></span>
-        </span>
-      </span>
-      <span class="sc-foot">
-        <span class="sc-meta"><svg class="sc-win" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6l7.6-1v7H3zM12 4.4L21 3v8.6h-9zM3 12.8h7.6v7L3 18.6zM12 12.8h9V21l-9-1.3z"/></svg><span data-i18n="steamRelease">发行日期：即将宣布</span><span class="sc-free" data-i18n="steamFree">免费</span></span>
-        <span class="sc-btn" data-i18n="steamWish">加入愿望单</span>
-      </span>
-    </a>
     <ol class="steps"><li data-i18n="dl1"></li><li data-i18n="dl2"></li><li data-i18n="dl3"></li></ol>
     <ul class="inputs">
       <li><img class="pixel" src="/assets/img/in-keys.png" alt=""><span data-i18n="inKey"></span></li>
@@ -282,6 +274,6 @@
   <footer class="foot">© 2026 Light as Wind</footer>
 </main>
 
-<script src="/assets/site.js?v=14" defer></script>
+<script src="/assets/site.js?v=15" defer></script>
 </body>
 </html>

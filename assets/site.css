@@ -551,40 +551,30 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 .dl-alt a { color: #2b7a85; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
 
-/* ---- Steam: wishlist button beside itch.io, and a card laid out like Steam's store widget ---- */
-.steam-btn { background: rgba(27, 40, 56, .07); }
-.steam-btn:hover { background: rgba(27, 40, 56, .13); }
-/* the card: Steam's navy and its widget's layout, with this site's hand-drawn corners, pencil shadow and font */
-.steam-card {
-  --sc-ink: #c7d5e0; --sc-dim: #8f98a0; --sc-blue: #66c0f4;
-  display: block; max-width: 680px; margin: 36px auto 0; padding: 14px 16px 16px; text-align: left; color: var(--sc-ink);
-  background: linear-gradient(135deg, #1e3247 0%, #1b2838 55%, #16202d 100%);
-  border: 1.8px solid #0e1620; border-radius: 14px;
-  box-shadow: 4px 6px 0 -1px rgba(38, 53, 77, .28);
-  transition: transform .2s ease, box-shadow .2s ease;
+/* ---- The two stores as small cards, laid out like their own embed widgets: cover, where, a line, a button ---- */
+.cta-row.cards { flex-direction: column; align-items: stretch; width: min(100%, 440px); }
+.store-card {
+  display: grid; grid-template-columns: 44% 1fr; gap: 14px; align-items: center; padding: 10px; text-align: left;
+  border-radius: 12px; box-shadow: 3px 4px 0 -1px rgba(38, 53, 77, .22); transition: transform .2s ease, box-shadow .2s ease;
 }
-.steam-card:hover { transform: translateY(-2px); box-shadow: 6px 9px 0 -1px rgba(38, 53, 77, .3); }
-.sc-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 0 4px 10px; }
-.sc-name { font-size: 22px; color: #fff; letter-spacing: .02em; }
-.sc-on { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--sc-dim); }
-.sc-logo { width: 20px; height: 20px; fill: none; stroke: var(--sc-ink); stroke-width: 1.4; }
-.sc-logo .o { fill: none; } .sc-logo .i { fill: var(--sc-ink); stroke: none; }
-.sc-body { display: grid; grid-template-columns: 46% 1fr; gap: 14px; align-items: start; }
-.sc-cap { display: none; width: 100%; height: auto; border-radius: 8px; }
-html[data-lang="zh"] .sc-cap.t-zh, html:not([data-lang="zh"]) .sc-cap.t-en { display: block; }
-.sc-text { display: flex; flex-direction: column; gap: 10px; }
-.sc-desc { font-size: 15px; line-height: 1.65; color: var(--sc-ink); }
-.sc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.sc-tags span { font-size: 13px; line-height: 1; padding: 5px 9px 6px; color: var(--sc-blue); background: rgba(103, 193, 245, .12);
-                border-radius: 10px 60px 9px 55px / 55px 10px 60px 9px; }
-.sc-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding: 10px 6px 0;
-           border-top: 1.4px dashed rgba(199, 213, 224, .22); }
-.sc-meta { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--sc-dim); }
-.sc-win { width: 15px; height: 15px; fill: var(--sc-dim); }
-.sc-free { color: #beee11; }
-.sc-btn { font-size: 16px; color: #d2efa9; padding: 8px 18px 10px; background: linear-gradient(90deg, #75b022 5%, #588a1b 95%);
-          border-radius: 12px 120px 10px 110px / 110px 12px 120px 10px; box-shadow: 2px 3px 0 -1px rgba(0, 0, 0, .35); }
-.steam-card:hover .sc-btn { color: #fff; background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%); }
-@media (max-width: 680px) {
-  .sc-body { grid-template-columns: 1fr; }
-}
+.store-card:hover { transform: translateY(-2px); box-shadow: 5px 7px 0 -1px rgba(38, 53, 77, .25); }
+.sc-cover { width: 100%; height: auto; border-radius: 7px; display: block; }
+.sc-info { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.sc-where { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; letter-spacing: .02em; }
+.sc-logo { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sc-meta { font-size: 13px; line-height: 1.4; }
+.sc-btn { margin-top: 2px; font-size: 15px; padding: 6px 14px 8px; border-radius: 8px; }
+/* Steam: its navy, light-blue text, green button */
+.sc-steam { color: #c7d5e0; background: linear-gradient(135deg, #1e3247, #1b2838 60%, #16202d); border: 1.6px solid #0e1620; }
+.sc-steam .sc-where { color: #fff; } .sc-steam .sc-logo .i { fill: currentColor; stroke: none; }
+.sc-steam .sc-meta { color: #8f98a0; } .sc-steam .sc-free { color: #beee11; }
+.sc-steam .sc-btn { color: #d2efa9; background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); }
+.sc-steam:hover .sc-btn { color: #fff; background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%); }
+/* itch.io: its white card, dark text, coral-red button */
+.sc-itch { color: #222; background: #fff; border: 1.6px solid #dcdcdc; }
+.sc-itch .sc-meta { color: #777; }
+.sc-itch .sc-btn { color: #fff; background: #fa5c5c; }
+.sc-itch:hover .sc-btn { background: #ff7676; }
+html[data-lang="zh"] .sc-steam .sc-cover.t-en, html:not([data-lang="zh"]) .sc-steam .sc-cover.t-zh { display: none; }
+.cta-row.cards .mirror-btn { align-self: flex-start; }
+@media (max-width: 899px) { .cta-row.cards { margin-left: auto; margin-right: auto; } .cta-row.cards .mirror-btn { align-self: center; } }
