@@ -554,14 +554,15 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 
 /* ---- Where to get the game: three separate pieces on one grid - the Steam card, then itch.io and the direct
    download as two equal buttons under it. The block's spacing is its own (8 / 12 / 16). ---- */
-.get { width: min(100%, 480px); margin: 28px 0 0; display: grid; gap: 12px; text-align: left; }
+.get { width: min(100%, 480px); margin: 28px 0 0; display: grid; gap: 14px; text-align: left; }
 .get-card {
-  display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 16px;
-  color: #c7d5e0; background: #1b2838; border-radius: 12px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 14px 30px -18px rgba(22, 32, 45, .75);
-  transition: transform .2s ease;
+  display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 16px 20px 16px 16px;
+  color: #c7d5e0; background: #1b2838; border: 1.8px solid var(--ink);
+  border-radius: 18px 150px 16px 140px / 140px 16px 150px 18px;
+  box-shadow: 4px 5px 0 -1px rgba(38, 53, 77, .22);   /* a pencil shadow, offset like a second stroke */
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.get-card:hover { transform: translateY(-2px); }
+.get-card:hover { transform: rotate(-1deg) translateY(-1px); box-shadow: 5px 7px 0 -1px rgba(38, 53, 77, .24); }
 .get-cover { display: block; width: 100%; height: auto; border-radius: 4px; }
 html[data-lang="zh"] .get-cover.t-en, html:not([data-lang="zh"]) .get-cover.t-zh { display: none; }
 .get-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
@@ -570,20 +571,25 @@ html[data-lang="zh"] .get-cover.t-en, html:not([data-lang="zh"]) .get-cover.t-zh
 .get-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: #8f98a0; white-space: nowrap; }
 .get-meta i { font-style: normal; margin: 0 6px; opacity: .6; }
 .get-free { color: #a4d007; }
-.get-btn { margin-top: 16px; padding: 7px 16px 9px; font-size: 15px; line-height: 1.2; color: #d2efa9; border-radius: 4px;
+.get-btn { margin-top: 16px; padding: 7px 18px 9px; font-size: 15px; line-height: 1.2; color: #d2efa9;
+           border-radius: 12px 90px 10px 80px / 80px 10px 90px 12px; box-shadow: 2px 3px 0 -1px rgba(0, 0, 0, .35);
            background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); transition: color .15s ease, filter .15s ease; }
 .get-card:hover .get-btn { color: #fff; filter: brightness(1.15); }
 /* the two other ways: the same height, radius and inner spacing as each other, on the page's own paper and ink */
 .get-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .get-link {
-  display: flex; align-items: center; gap: 12px; padding: 10px 14px 11px; min-width: 0;
-  color: var(--ink); background: rgba(255, 255, 255, .7); border: 1.4px solid var(--line); border-radius: 12px;
-  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+  display: flex; align-items: center; gap: 12px; padding: 10px 18px 12px 16px; min-width: 0;
+  color: var(--ink); background: rgba(67, 129, 239, .07); border: 1.8px solid var(--ink);
+  border-radius: 16px 190px 14px 170px / 170px 16px 190px 14px;
+  box-shadow: 3px 4px 0 -1px rgba(38, 53, 77, .18);
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
-.get-link:hover { transform: translateY(-2px); border-color: var(--ink); background: #fff; }
+.get-link + .get-link { border-radius: 170px 14px 190px 16px / 14px 180px 16px 160px; }   /* each one drawn a little differently */
+.get-link:hover { transform: rotate(-1.5deg) translateY(-1px); background: rgba(67, 129, 239, .13); box-shadow: 4px 6px 0 -1px rgba(38, 53, 77, .2); }
+.get-link + .get-link:hover { transform: rotate(1.2deg) translateY(-1px); }
 .get-link svg { flex: none; width: 22px; height: 22px; }
 .get-link svg.logo { fill: currentColor; }
-.get-link svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.get-link svg.line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .get-link span { display: flex; flex-direction: column; min-width: 0; }
 .get-link b { font-weight: 400; font-size: 16px; line-height: 1.25; }
 .get-link small { font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
