@@ -1,7 +1,7 @@
 /* Xiaolai (小赖字体) by LXGW, SIL OFL 1.1 — subset to the glyphs this site uses. */
 @font-face {
   font-family: "Xiaolai";
-  src: url(fonts/xiaolai-subset.woff2?v=14) format("woff2");
+  src: url(fonts/xiaolai-subset.woff2?v=15) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -552,37 +552,37 @@ html[data-lang="zh"] .trailer-play .pe { display: none; }
 .dl-alt a { color: #2b7a85; }
 @media (max-width: 899px) { .cta-row { justify-content: center; } }
 
-/* ---- The two stores as small cards, laid out like their own embed widgets: cover, where, a line, a button ---- */
-.cta-row.cards { flex-direction: column; align-items: stretch; width: min(100%, 500px); }
-.store-card {
-  display: grid; grid-template-columns: 54% 1fr; gap: 16px; align-items: center; padding: 12px 18px 12px 12px; text-align: left;
-  border-radius: 14px;
-  box-shadow: 3px 4px 0 -1px rgba(38, 53, 77, .22); transition: transform .2s ease, box-shadow .2s ease;
+/* ---- Where to get the game: one block, laid out like Steam's embed widget ----
+   All of its spacing is its own (an 8 px rhythm: 8 / 16 / 24), not the page's. */
+.get {
+  width: min(100%, 480px); margin: 28px 0 0; overflow: hidden; text-align: left;
+  color: #c7d5e0; background: #1b2838; border-radius: 12px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 14px 30px -18px rgba(22, 32, 45, .75);
 }
-.store-card:hover { transform: translateY(-2px); box-shadow: 5px 7px 0 -1px rgba(38, 53, 77, .25); }
-.sc-cover { width: 100%; height: auto; border-radius: 6px; display: block; }   /* the picture stays square-cornered; only the card is hand-drawn */
-.sc-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
-.sc-where { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; letter-spacing: .02em; }
-.sc-logo { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.sc-meta { font-size: 14px; line-height: 1.3; white-space: nowrap; }
-.sc-btn { margin-top: 2px; font-size: 15px; padding: 6px 14px 8px; border-radius: 8px; }
-/* Steam: its navy, light-blue text, green button */
-.sc-steam { color: #c7d5e0; background: linear-gradient(135deg, #1e3247, #1b2838 60%, #16202d); border: 1.6px solid #0e1620; }
-.sc-steam .sc-where { color: #fff; } .sc-steam .sc-logo .i { fill: currentColor; stroke: none; }
-.sc-steam .sc-meta { color: #8f98a0; } .sc-steam .sc-free { color: #beee11; }
-.sc-steam .sc-btn { color: #d2efa9; background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); }
-.sc-steam:hover .sc-btn { color: #fff; background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%); }
-/* itch.io: its white card, dark text, coral-red button */
-.sc-itch { color: #222; background: #fff; border: 1.6px solid #dcdcdc; }
-.sc-itch .sc-meta { color: #777; }
-.sc-itch .sc-btn { color: #fff; background: #fa5c5c; }
-.sc-itch:hover .sc-btn { background: #ff7676; }
-html[data-lang="zh"] .sc-steam .sc-cover.t-en, html:not([data-lang="zh"]) .sc-steam .sc-cover.t-zh { display: none; }
-.alt-links { display: flex; flex-wrap: wrap; gap: 10px; align-self: flex-start; }
-@media (max-width: 520px) {
-  .store-card { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
-  .sc-info { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
-  .sc-info .sc-where { flex-basis: 100%; }
-  .sc-btn { margin-top: 0; }
+.get-main { display: grid; grid-template-columns: 50% 1fr; gap: 16px; align-items: center; padding: 16px; }
+.get-cover { display: block; width: 100%; height: auto; border-radius: 4px; }
+html[data-lang="zh"] .get-cover.t-en, html:not([data-lang="zh"]) .get-cover.t-zh { display: none; }
+.get-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.get-store { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; line-height: 1.2; color: #fff; }
+.get-store svg { width: 20px; height: 20px; fill: currentColor; }
+.get-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: #8f98a0; white-space: nowrap; }
+.get-meta i, .get-now i { font-style: normal; margin: 0 6px; opacity: .6; }
+.get-free { color: #a4d007; }
+.get-btn { margin-top: 16px; padding: 7px 16px 9px; font-size: 15px; line-height: 1.2; color: #d2efa9; border-radius: 4px;
+           background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); transition: color .15s ease, filter .15s ease; }
+.get-main:hover .get-btn { color: #fff; filter: brightness(1.15); }
+.get-main:hover .get-cover { filter: brightness(1.06); }
+.get-now { margin: 0; padding: 8px 16px 10px; font-size: 14px; line-height: 1.4; color: #8f98a0; background: rgba(0, 0, 0, .22); }
+.get-now > span { margin-right: 10px; }
+.get-now a { color: #66c0f4; }
+.get-now a:hover { color: #fff; }
+.get + .wave { margin-top: 32px; }
+@media (max-width: 899px) { .get { margin-left: auto; margin-right: auto; } }
+@media (max-width: 460px) {
+  .get-main { grid-template-columns: 1fr; gap: 12px; }
+  .get-info { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; row-gap: 2px; }
+  .get-store { flex-basis: 100%; }
+  .get-meta { margin-top: 0; } .get-btn { margin-top: 0; }
+  .get-now { text-align: center; }
 }
-@media (max-width: 899px) { .cta-row.cards { margin-left: auto; margin-right: auto; } .alt-links { align-self: center; justify-content: center; } }
+.ic.logo { fill: currentColor; stroke: none; padding: 1px; }   /* an official brand mark, filled, not one of the hand-drawn line icons */
